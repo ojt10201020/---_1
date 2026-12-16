@@ -61,6 +61,12 @@ const translations = {
     monthlyFinalVotes: '최종 득표',
     monthlyOpenRecord: '기록 자세히 보기',
     monthlyNoReason: '이 기준에 대한 설명은 아직 없습니다.',
+    monthlyRecommendationBadge: '무명의 추천 후보',
+    monthlyRecommendationVoteNotice: '이 후보는 화면에 표시되는 추천 기록이며, Supabase 투표 대상에는 등록되지 않아 공동 투표와 득표 집계에 참여하지 않습니다.',
+    monthlyRecommendationVotePending: '공동 투표 대상 등록 전',
+    monthlyRecommendationCountUnavailable: '공동 투표 등록 후 집계',
+    monthlyRecommendationAuthor: '무명 추천',
+    photoCreditLabel: '사진 출처',
     footerText: '우리의 일상, 내일의 유산.',
     footerMeta: '한국과 일본의 생활문화 기록',
     searchPlaceholder: '기록을 검색해 보세요',
@@ -289,6 +295,12 @@ const translations = {
     monthlyFinalVotes: '最終得票数',
     monthlyOpenRecord: '記録の詳細を見る',
     monthlyNoReason: 'この視点についての説明はまだありません。',
+    monthlyRecommendationBadge: '無名のおすすめ候補',
+    monthlyRecommendationVoteNotice: 'この候補は画面に表示するおすすめ記録です。Supabaseの投票対象には登録されていないため、共同投票や得票集計には参加しません。',
+    monthlyRecommendationVotePending: '共同投票対象への登録前',
+    monthlyRecommendationCountUnavailable: '共同投票登録後に集計',
+    monthlyRecommendationAuthor: '無名のおすすめ',
+    photoCreditLabel: '写真出典',
     footerText: '私たちの日常、明日の遺産。',
     footerMeta: '韓国と日本の暮らしの文化を記録',
     searchPlaceholder: '記録を検索',
@@ -468,7 +480,7 @@ const seedData = [
     country: 'KR',
     region: '대전광역시 · 서구',
     category: '장소',
-    image: 'https://images.unsplash.com/photo-1542314831-068e97d3c3b4?auto=format&fit=crop&w=1200&q=80',
+    image: 'assets/images/daejeon-yuseong-footbath.jpg',
     lat: 36.3565,
     lng: 127.345,
     createdAt: '2026-10-07',
@@ -487,7 +499,7 @@ const seedData = [
     country: 'KR',
     region: '전라남도 · 여수시',
     category: '음식',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
+    image: 'assets/images/yeosu-pojangmacha-night.jpg',
     lat: 34.7604,
     lng: 127.6622,
     createdAt: '2026-10-02',
@@ -522,7 +534,7 @@ const seedData = [
     country: 'JP',
     region: '大阪府 · 大阪市',
     category: '공동체',
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
+    image: 'assets/images/osaka-kuromon-market.jpg',
     lat: 34.6937,
     lng: 135.5023,
     createdAt: '2026-09-15',
@@ -539,7 +551,7 @@ const seedData = [
     country: 'KR',
     region: '제주특별자치도 · 제주시',
     category: '여행',
-    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
+    image: 'assets/images/jeju-saebyeol-oreum.jpg',
     lat: 33.4996,
     lng: 126.5312,
     createdAt: '2026-08-19',
@@ -566,6 +578,69 @@ const seedData = [
 ];
 
 const SAMPLE_POST_IDS = new Set(seedData.map((post) => post.id));
+
+const monthlyRecommendedCandidates = [
+  {
+    id: 'mumyeong-recommendation-yeosu-pojangmacha',
+    isMonthlyRecommendation: true,
+    imageCreditKey: 'post-002',
+    nickname: '',
+    title: '시장의 낮과 밤을 잇는 여수 포차 문화',
+    content: '여수의 밤거리를 따라 이어지는 포장마차 문화는 지역 주민과 방문객들이 음식과 대화를 나누는 생활문화입니다. 야외 천막 아래에서 음식을 나누고 사람들과 어울리는 여수만의 일상적인 풍경을 소개합니다.',
+    descriptionWhat: '여수의 밤거리를 따라 이어지는 포장마차 문화는 지역 주민과 방문객들이 음식과 대화를 나누는 생활문화입니다. 야외 천막 아래에서 음식을 나누고 사람들과 어울리는 여수만의 일상적인 풍경을 소개합니다.',
+    country: 'KR',
+    region: '전라남도 여수시',
+    locationLabel: '전라남도 여수시',
+    category: '음식',
+    image: 'assets/images/yeosu-pojangmacha-night.jpg',
+    localityNotes: '여수의 해안도시 환경과 밤거리의 시장 문화 속에서 이어집니다.',
+    communityNotes: '지역 주민과 방문객이 한자리에 모여 음식과 대화를 나눕니다.',
+    everydayNotes: '야외 천막 아래에서 음식을 나누고 어울리는 일상적 풍경을 기록합니다.'
+  }
+];
+
+const imageCredits = {
+  'post-001': {
+    creator: 'Pmlydon',
+    captionKo: '대전 유성 야외 온천 족욕 체험',
+    captionJa: '大田・儒城の屋外温泉足湯',
+    altKo: '대전 유성온천 야외 족욕 공간과 이용객',
+    altJa: '大田・儒城温泉の屋外足湯と利用者',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:People_take_a_foot_bath_at_an_outdoor_public_hot_spring_in_Yuseong-gu,_Daejeon,_Korea.jpg',
+    licenseLabel: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
+  },
+  'post-002': {
+    creator: '부산광역시',
+    captionKo: '부산 해운대 해변의 야간 포장마차 (여수 기록 참고 사진)',
+    captionJa: '釜山・海雲台海辺の夜の屋台（麗水記録の参考写真）',
+    altKo: '부산 해운대 해변의 야간 포장마차 거리, 여수 기록 참고 사진',
+    altJa: '釜山・海雲台海辺の夜の屋台街、麗水記録の参考写真',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pojangmacha_in_Haeundae,_Busan_(917).jpg',
+    licenseLabel: 'KOGL Type 1',
+    licenseUrl: 'https://www.kogl.or.kr/info/licenseType1.do'
+  },
+  'post-004': {
+    creator: 'dconvertini',
+    captionKo: '오사카 구로몬시장 아케이드',
+    captionJa: '大阪・黒門市場のアーケード',
+    altKo: '일본어 간판과 점포, 시장을 찾은 사람들이 보이는 오사카 구로몬시장',
+    altJa: '日本語の看板や店舗、市場を訪れる人々が見える大阪・黒門市場',
+    sourceUrl: 'https://www.flickr.com/photos/42477684@N08/48981770808',
+    licenseLabel: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/'
+  },
+  'post-005': {
+    creator: 'Grapesurgeon',
+    captionKo: '제주 새별오름 초지 능선',
+    captionJa: '済州・セビョルオルムの草地の稜線',
+    altKo: '초지와 완만한 둥근 능선이 보이는 제주 새별오름',
+    altJa: '草地と緩やかな丸い稜線が見える済州・セビョルオルム',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Saebyeol_Oreum_03.jpg',
+    licenseLabel: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/'
+  }
+};
 
 const appState = {
   lang: 'ko',
@@ -946,6 +1021,11 @@ const seededJapaneseText = {
     region: '全羅南道・麗水市',
     content: '麗水の橋洞市場では、昼は干物が売買され、夜は屋台を囲んで人々の語らいが続く。市場の昼と夜がつながる風景から、長く続いてきた暮らしの文化が見えてくる。漁師や商人、住民、旅人が同じ場所を行き交い、一日を分かち合うところに麗水の共同体らしさを感じる。'
   },
+  'mumyeong-recommendation-yeosu-pojangmacha': {
+    title: '市場の昼と夜をつなぐ麗水の屋台文化',
+    region: '全羅南道・麗水市',
+    content: '麗水の夜の街に続く屋台文化は、地域住民と訪問者が食事や会話を楽しむ暮らしの文化です。屋外のテントの下で料理を分かち合い、人々と交流する麗水の日常の風景を紹介します。'
+  },
   'post-004': {
     nickname: 'ハジュン',
     title: '大阪の路地市場の夕暮れ',
@@ -977,6 +1057,13 @@ const seededJapaneseComments = {
   'c-8': 'オルムと村の暮らしが一緒に感じられます。'
 };
 
+const monthlyRecommendedJapaneseText = {
+  descriptionWhat: '麗水の夜の街に続く屋台文化は、地域住民と訪問者が食事や会話を楽しむ暮らしの文化です。屋外のテントの下で料理を分かち合い、人々と交流する麗水の日常の風景を紹介します。',
+  localityNotes: '麗水の海辺の街と市場の夜景に根ざした文化です。',
+  communityNotes: '地域住民と訪問者が同じ場所に集まり、食事と会話を分かち合います。',
+  everydayNotes: '屋外のテントの下で食べ、話し、交流する日常の営みを記録します。'
+};
+
 const seededJapaneseCommentNames = {
   'c-1': 'ミンジ',
   'c-2': 'カンウ',
@@ -994,6 +1081,13 @@ function getRecordText(post, field) {
   return post[field] || '';
 }
 
+function getMonthlyRecordText(post, field) {
+  if (appState.lang === 'ja' && post.isMonthlyRecommendation && monthlyRecommendedJapaneseText[field]) {
+    return monthlyRecommendedJapaneseText[field];
+  }
+  return post[field] || '';
+}
+
 function isSampleRecord(post) {
   return SAMPLE_POST_IDS.has(post.id);
 }
@@ -1006,11 +1100,33 @@ function mergeSampleRecords(databaseRecords) {
   return [...merged.values()];
 }
 
+const sampleImageOverrides = {
+  'post-001': 'assets/images/daejeon-yuseong-footbath.jpg',
+  'post-002': 'assets/images/yeosu-pojangmacha-night.jpg',
+  'post-004': 'assets/images/osaka-kuromon-market.jpg',
+  'post-005': 'assets/images/jeju-saebyeol-oreum.jpg'
+};
+
 function getRecordImage(post) {
-  if (post.id === 'post-001' && post.image.includes('photo-1542314831-068e97d3c3b4')) {
-    return 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80';
-  }
-  return post.image;
+  return sampleImageOverrides[post.id] || post.image;
+}
+
+function getRecordImageAlt(post) {
+  const credit = imageCredits[post.imageCreditKey || post.id];
+  if (credit) return appState.lang === 'ja' ? credit.altJa : credit.altKo;
+  return getRecordText(post, 'title') || getText('imageFallbackAlt');
+}
+
+function getImageCreditMarkup(post, extraClass = '') {
+  const credit = imageCredits[post.imageCreditKey || post.id];
+  if (!credit) return '';
+
+  const caption = appState.lang === 'ja' ? credit.captionJa : credit.captionKo;
+  const className = extraClass ? `image-credit ${extraClass}` : 'image-credit';
+  return `<div class="${className}">
+    <a href="${escapeHtml(credit.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(getText('photoCreditLabel'))}: ${escapeHtml(caption)} · ${escapeHtml(credit.creator)}</a>
+    <a href="${escapeHtml(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit.licenseLabel)}</a>
+  </div>`;
 }
 
 function getCommentText(comment) {
@@ -1112,7 +1228,8 @@ function renderHome() {
   container.innerHTML = featuredRecords.map((post) => `
     <article class="feature-card archive-card" data-post-id="${post.id}">
       <div class="card-image">
-        <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordText(post, 'title'))}" />
+        <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordImageAlt(post))}" />
+        ${getImageCreditMarkup(post)}
         <span class="country-chip">${getCountryLabel(post.country)}</span>
       </div>
       <div class="card-body">
@@ -1156,7 +1273,8 @@ function renderArchive() {
   container.innerHTML = filtered.map((post) => `
     <article class="archive-card" data-post-id="${post.id}">
       <div class="card-image">
-        <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordText(post, 'title'))}" />
+        <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordImageAlt(post))}" />
+        ${getImageCreditMarkup(post)}
         <span class="country-chip">${getCountryLabel(post.country)}</span>
       </div>
       <div class="card-body">
@@ -1190,6 +1308,7 @@ function renderArchive() {
 function bindCardActions() {
   document.querySelectorAll('[data-post-id]').forEach((card) => {
     card.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
       const button = event.target.closest('button');
       const postId = card.dataset.postId || button?.dataset.postId;
       if (!postId) return;
@@ -1264,11 +1383,12 @@ function renderMonthly() {
   const hasVoted = Boolean(period && appState.monthlyVoting.userVotes[monthStart]);
   const dbReady = appState.backendMode === 'remote' && appState.monthlyVoting.schemaReady;
   const tallies = period && dbReady ? appState.monthlyVoting.tallies[monthStart] || {} : {};
-  const candidates = records.filter((post) => appState.publishedRecordIds.has(post.id)).sort((a, b) => {
+  const publishedCandidates = records.filter((post) => appState.publishedRecordIds.has(post.id)).sort((a, b) => {
     const voteDifference = (tallies[b.id] || 0) - (tallies[a.id] || 0);
     return voteDifference || new Date(a.createdAt) - new Date(b.createdAt);
   });
-  const rankedIds = new Map(candidates.map((post, index) => [post.id, index + 1]));
+  const candidates = [...publishedCandidates, ...monthlyRecommendedCandidates];
+  const rankedIds = new Map(publishedCandidates.map((post, index) => [post.id, index + 1]));
 
   let statusMessage = getText('monthlyNoPeriod');
   if (appState.backendMode !== 'remote') statusMessage = getText('monthlyLocalNotice');
@@ -1290,7 +1410,7 @@ function renderMonthly() {
     : null;
   winnerContainer.innerHTML = currentWinner
     ? `<article class="monthly-winner-card">
-        <img src="${escapeHtml(getRecordImage(currentWinner))}" alt="${escapeHtml(getRecordText(currentWinner, 'title'))}" />
+        <img src="${escapeHtml(getRecordImage(currentWinner))}" alt="${escapeHtml(getRecordImageAlt(currentWinner))}" />
         <div>
           <span class="month-label">${escapeHtml(getText('monthlySelected'))} · ${escapeHtml(formatMonth(monthStart.slice(0, 7)))}</span>
           <h3>${escapeHtml(getRecordText(currentWinner, 'title'))}</h3>
@@ -1305,39 +1425,67 @@ function renderMonthly() {
     container.innerHTML = `<div class="empty-state">${escapeHtml(getText('monthlyNoCandidates'))}</div>`;
   } else {
     container.innerHTML = candidates.map((post) => {
+      const isRecommendation = post.isMonthlyRecommendation === true;
       const selectedByUser = period && appState.monthlyVoting.userVotes[monthStart] === post.id;
-      const voteButtonEnabled = isOpen && dbReady && !hasVoted && !appState.monthlyVoting.submitting;
-      let buttonText = getText('monthlyVote');
-      if (!dbReady) buttonText = getText('monthlyVoteUnavailable');
-      else if (appState.monthlyVoting.submitting) buttonText = getText('monthlyVoteInProgress');
-      else if (hasVoted) buttonText = selectedByUser ? getText('monthlyVoted') : getText('monthlyVoteDone');
-      else if (!period) buttonText = getText('monthlyVoteUnavailable');
-      else if (period.finalized_at || now >= new Date(period.closes_at).getTime()) buttonText = getText('monthlyVoteClosed');
-      else if (!isOpen) buttonText = getText('monthlyVoteNotOpen');
+      const voteButtonEnabled = !isRecommendation
+        && isOpen && dbReady && !hasVoted && !appState.monthlyVoting.submitting;
+      let buttonText = isRecommendation
+        ? getText('monthlyRecommendationVotePending')
+        : getText('monthlyVote');
+      if (!isRecommendation) {
+        if (!dbReady) buttonText = getText('monthlyVoteUnavailable');
+        else if (appState.monthlyVoting.submitting) buttonText = getText('monthlyVoteInProgress');
+        else if (hasVoted) buttonText = selectedByUser ? getText('monthlyVoted') : getText('monthlyVoteDone');
+        else if (!period) buttonText = getText('monthlyVoteUnavailable');
+        else if (period.finalized_at || now >= new Date(period.closes_at).getTime()) buttonText = getText('monthlyVoteClosed');
+        else if (!isOpen) buttonText = getText('monthlyVoteNotOpen');
+      }
 
       const reasons = ['locality', 'community', 'everyday'].map((criterion) => {
-        const note = post[`${criterion}Notes`];
+        const note = getMonthlyRecordText(post, `${criterion}Notes`);
         return `<div class="monthly-criterion ${criterion}">
           <strong>${escapeHtml(getCriterionLabel(criterion))}</strong>
           <p>${escapeHtml(note || getText('monthlyNoReason'))}</p>
         </div>`;
       }).join('');
-      const voteInfo = dbReady && period
+      const voteInfo = isRecommendation
+        ? `<span class="monthly-vote-count">${escapeHtml(getText('monthlyRecommendationCountUnavailable'))}</span>`
+        : dbReady && period
         ? `<span class="monthly-vote-count">${Number(tallies[post.id] || 0).toLocaleString(appState.lang === 'ja' ? 'ja-JP' : 'ko-KR')} ${escapeHtml(getText('monthlyVotes'))}</span>
           <span class="monthly-rank">${escapeHtml(String(rankedIds.get(post.id)))}${escapeHtml(getText('monthlyRank'))}</span>`
         : `<span class="monthly-vote-count">${escapeHtml(getText('monthlyVotesUnavailable'))}</span>`;
+      const recordOpenMarkup = isRecommendation
+        ? `<div class="monthly-record-open monthly-recommendation-media">
+            <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordImageAlt(post))}" />
+          </div>`
+        : `<button class="monthly-record-open" type="button" data-post-id="${escapeHtml(post.id)}" aria-label="${escapeHtml(getText('monthlyOpenRecord'))}: ${escapeHtml(getRecordText(post, 'title'))}">
+            <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordImageAlt(post))}" />
+            <span>${escapeHtml(getText('monthlyOpenRecord'))}</span>
+          </button>`;
+      const titleMarkup = isRecommendation
+        ? `<h3 class="monthly-recommendation-title">${escapeHtml(getRecordText(post, 'title'))}</h3>`
+        : `<button class="monthly-record-title monthly-open-record" type="button" data-post-id="${escapeHtml(post.id)}">${escapeHtml(getRecordText(post, 'title'))}</button>`;
+      const bylineMarkup = isRecommendation
+        ? `<div class="byline"><span>${escapeHtml(getText('monthlyRecommendationAuthor'))}</span></div>`
+        : `<div class="byline"><span>${escapeHtml(getText('writerLabel'))}: ${escapeHtml(getRecordText(post, 'nickname'))}</span><span>·</span><span>${formatDate(post.recordDate || post.createdAt)}</span></div>`;
+      const description = isRecommendation
+        ? getMonthlyRecordText(post, 'descriptionWhat')
+        : post.descriptionWhat || getRecordText(post, 'content');
 
-      return `<article class="monthly-vote-card" data-post-id="${escapeHtml(post.id)}">
-        <button class="monthly-record-open" type="button" data-post-id="${escapeHtml(post.id)}" aria-label="${escapeHtml(getText('monthlyOpenRecord'))}: ${escapeHtml(getRecordText(post, 'title'))}">
-          <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordText(post, 'title'))}" />
-          <span>${escapeHtml(getText('monthlyOpenRecord'))}</span>
-        </button>
+      return `<article class="monthly-vote-card ${isRecommendation ? 'monthly-recommendation-card' : ''}" data-post-id="${escapeHtml(post.id)}" data-static-candidate="${isRecommendation}">
+        ${recordOpenMarkup}
+        ${getImageCreditMarkup(post, 'image-credit-inline')}
         <div class="monthly-vote-body">
-          <div class="monthly-vote-meta"><span>${escapeHtml(getCountryLabel(post.country))}</span><span>📍 ${escapeHtml(post.locationLabel || getRecordText(post, 'region'))}</span></div>
-          <button class="monthly-record-title monthly-open-record" type="button" data-post-id="${escapeHtml(post.id)}">${escapeHtml(getRecordText(post, 'title'))}</button>
-          <div class="byline"><span>${escapeHtml(getText('writerLabel'))}: ${escapeHtml(getRecordText(post, 'nickname'))}</span><span>·</span><span>${formatDate(post.recordDate || post.createdAt)}</span></div>
-          <p class="monthly-description">${escapeHtml(post.descriptionWhat || getRecordText(post, 'content'))}</p>
+          <div class="monthly-vote-meta">
+            <span>${escapeHtml(getCountryLabel(post.country))}</span>
+            <span>📍 ${escapeHtml(getRecordText(post, 'region') || post.locationLabel || '')}</span>
+            ${isRecommendation ? `<span class="monthly-recommendation-badge">${escapeHtml(getText('monthlyRecommendationBadge'))}</span>` : ''}
+          </div>
+          ${titleMarkup}
+          ${bylineMarkup}
+          <p class="monthly-description">${escapeHtml(description)}</p>
           <div class="monthly-criteria-list">${reasons}</div>
+          ${isRecommendation ? `<p class="monthly-recommendation-note">${escapeHtml(getText('monthlyRecommendationVoteNotice'))}</p>` : ''}
           <div class="monthly-vote-footer">
             <div class="monthly-tally">${voteInfo}</div>
             <button class="primary-btn monthly-vote-btn" type="button" data-month="${escapeHtml(monthStart)}" data-post-id="${escapeHtml(post.id)}" ${voteButtonEnabled ? '' : 'disabled'}>${escapeHtml(buttonText)}</button>
@@ -1357,7 +1505,7 @@ function renderMonthly() {
       return `<article class="monthly-archive-card">
         <span class="month-label">${escapeHtml(formatMonth(archivedPeriod.month_start.slice(0, 7)))}</span>
         <button class="monthly-record-open monthly-archive-open" type="button" data-post-id="${escapeHtml(selected.id)}">
-          <img src="${escapeHtml(getRecordImage(selected))}" alt="${escapeHtml(getRecordText(selected, 'title'))}" />
+          <img src="${escapeHtml(getRecordImage(selected))}" alt="${escapeHtml(getRecordImageAlt(selected))}" />
           <span>${escapeHtml(getText('monthlySelected'))}</span>
         </button>
         <div class="monthly-archive-copy">
@@ -1374,7 +1522,7 @@ function renderMonthly() {
   });
   container.querySelectorAll('.monthly-vote-card').forEach((card) => {
     card.addEventListener('click', (event) => {
-      if (event.target.closest('button')) return;
+      if (card.dataset.staticCandidate === 'true' || event.target.closest('button, a')) return;
       openDetail(card.dataset.postId);
     });
   });
@@ -1539,7 +1687,8 @@ function renderMap() {
       const marker = L.marker([post.lat, post.lng], { icon: recordIcon }).addTo(appState.mapMarkers);
       marker.bindPopup(`
         <div style="min-width:180px;">
-          <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordText(post, 'title'))}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />
+          <img src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordImageAlt(post))}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px;" />
+          ${getImageCreditMarkup(post, 'image-credit-map')}
           ${isSampleRecord(post) ? `<span class="sample-badge">${getText('sampleRecord')}</span><br>` : ''}
           <strong>${escapeHtml(getRecordText(post, 'title'))}</strong><br>
           <span>${escapeHtml(getRecordText(post, 'region'))}</span>
@@ -1647,7 +1796,10 @@ function openDetail(postId, preservedComment = '') {
       <button class="lang-btn ${appState.lang === 'ja' ? 'active' : ''}" type="button" data-lang="ja">JP</button>
     </div>
     <div class="detail-header">
-      <img class="detail-image" src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordText(post, 'title') || getText('imageFallbackAlt'))}" />
+      <div class="detail-image-wrap">
+        <img class="detail-image" src="${escapeHtml(getRecordImage(post))}" alt="${escapeHtml(getRecordImageAlt(post))}" />
+        ${getImageCreditMarkup(post, 'detail-image-credit')}
+      </div>
       <div>
         <h3 class="detail-title">${escapeHtml(getRecordText(post, 'title'))}</h3>
         <div class="detail-meta">
