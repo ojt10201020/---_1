@@ -480,7 +480,7 @@ const seedData = [
     country: 'KR',
     region: '대전광역시 · 서구',
     category: '장소',
-    image: 'assets/images/daejeon-yuseong-footbath.jpg',
+    image: './daejeon-yuseong-footbath.jpg',
     lat: 36.3565,
     lng: 127.345,
     createdAt: '2026-10-07',
@@ -499,7 +499,7 @@ const seedData = [
     country: 'KR',
     region: '전라남도 · 여수시',
     category: '음식',
-    image: 'assets/images/yeosu-pojangmacha-night.jpg',
+    image: './yeosu-pojangmacha-night.jpg',
     lat: 34.7604,
     lng: 127.6622,
     createdAt: '2026-10-02',
@@ -534,7 +534,7 @@ const seedData = [
     country: 'JP',
     region: '大阪府 · 大阪市',
     category: '공동체',
-    image: 'assets/images/osaka-kuromon-market.jpg',
+    image: './osaka-kuromon-market.jpg',
     lat: 34.6937,
     lng: 135.5023,
     createdAt: '2026-09-15',
@@ -551,7 +551,7 @@ const seedData = [
     country: 'KR',
     region: '제주특별자치도 · 제주시',
     category: '여행',
-    image: 'assets/images/jeju-saebyeol-oreum.jpg',
+    image: './jeju-saebyeol-oreum.jpg',
     lat: 33.4996,
     lng: 126.5312,
     createdAt: '2026-08-19',
@@ -592,7 +592,7 @@ const monthlyRecommendedCandidates = [
     region: '전라남도 여수시',
     locationLabel: '전라남도 여수시',
     category: '음식',
-    image: 'assets/images/yeosu-pojangmacha-night.jpg',
+    image: './yeosu-pojangmacha-night.jpg',
     localityNotes: '여수의 해안도시 환경과 밤거리의 시장 문화 속에서 이어집니다.',
     communityNotes: '지역 주민과 방문객이 한자리에 모여 음식과 대화를 나눕니다.',
     everydayNotes: '야외 천막 아래에서 음식을 나누고 어울리는 일상적 풍경을 기록합니다.'
@@ -1101,10 +1101,10 @@ function mergeSampleRecords(databaseRecords) {
 }
 
 const sampleImageOverrides = {
-  'post-001': 'assets/images/daejeon-yuseong-footbath.jpg',
-  'post-002': 'assets/images/yeosu-pojangmacha-night.jpg',
-  'post-004': 'assets/images/osaka-kuromon-market.jpg',
-  'post-005': 'assets/images/jeju-saebyeol-oreum.jpg'
+  'post-001': './daejeon-yuseong-footbath.jpg',
+  'post-002': './yeosu-pojangmacha-night.jpg',
+  'post-004': './osaka-kuromon-market.jpg',
+  'post-005': './jeju-saebyeol-oreum.jpg'
 };
 
 function getRecordImage(post) {
